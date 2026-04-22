@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap 2026 — Pôle Optimisation</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Figtree', sans-serif;
+  background: #F0F2F5;
+  color: #1a1a2e;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.page { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+
+/* ── HEADER ── */
+.header {
+  background: #1a1a2e;
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 8px;
+  color: white;
+}
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.header-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin-bottom: 4px;
+}
+.header-title span { color: #7C6EF8; }
+.header-sub { font-size: 13px; color: rgba(255,255,255,0.45); }
+.today-chip {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: #4DD9D0;
+  white-space: nowrap;
+}
+
+/* kpi row */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.kpi {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+.kpi-n {
+  font-family: 'DM Mono', monospace;
+  font-size: 22px;
+  font-weight: 500;
+  color: white;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.kpi-n.accent { color: #7C6EF8; }
+.kpi-n.teal { color: #4DD9D0; }
+.kpi-n.green { color: #4ADE80; }
+.kpi-lbl { font-size: 11px; color: rgba(255,255,255,0.38); }
+
+/* ── TIMELINE SECTION ── */
+.section { background: white; border-radius: 16px; padding: 28px 28px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9CA3AF;
+  margin-bottom: 20px;
+}
+
+/* Timeline */
+.timeline { position: relative; }
+
+/* Month labels */
+.months-row {
+  display: grid;
+  grid-template-columns: 200px repeat(12, 1fr);
+  margin-bottom: 6px;
+}
+.month-cell {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: #C4C4D0;
+  text-align: center;
+  letter-spacing: 0.04em;
+  padding: 0 2px;
+}
+.month-cell.now {
+  color: #7C6EF8;
+  font-weight: 700;
+}
+
+/* Quarter markers */
+.quarter-row {
+  display: grid;
+  grid-template-columns: 200px repeat(3, 4fr);
+  margin-bottom: 14px;
+  padding-left: 0;
+}
+.q-cell {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #E0E0E8;
+  text-align: center;
+  border-bottom: 2px solid #F0F0F6;
+  padding-bottom: 6px;
+}
+.q-cell.q2 { color: #7C6EF8; border-color: #7C6EF8; }
+
+/* Project rows */
+.proj-row {
+  display: grid;
+  grid-template-columns: 200px repeat(12, 1fr);
+  margin-bottom: 4px;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.1s;
+  padding: 2px 0;
+}
+.proj-row:hover { background: #F8F8FC; }
+
+.proj-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 0;
+}
+.proj-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.proj-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a1a2e;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bars — span via CSS grid column */
+.bar-cell {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+}
+.bar {
+  height: 22px;
+  border-radius: 4px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.bar.start { border-radius: 4px 0 0 4px; }
+.bar.mid   { border-radius: 0; }
+.bar.end   { border-radius: 0 4px 4px 0; }
+.bar.solo  { border-radius: 4px; }
+.bar.empty { background: transparent; }
+
+/* colors */
+.c-green  { background: #D1FAE5; color: #065F46; }
+.c-teal   { background: #CCFBF1; color: #0F766E; }
+.c-purple { background: #EDE9FE; color: #5B21B6; }
+.c-violet { background: #7C6EF8; color: white; }
+.c-amber  { background: #FEF3C7; color: #92400E; }
+.c-slate  { background: #F1F5F9; color: #64748B; }
+
+/* today column highlight */
+.now-col { background: rgba(124,110,248,0.04); }
+
+/* ── PROJECTS CARDS ── */
+.cards { display: flex; flex-direction: column; gap: 6px; }
+
+.card {
+  border-radius: 12px;
+  border: 1.5px solid #EBEBF3;
+  background: white;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.card:hover { border-color: #C4B8FF; box-shadow: 0 4px 16px rgba(124,110,248,0.08); }
+
+.card-main {
+  display: grid;
+  grid-template-columns: 5px 1fr auto;
+  gap: 0;
+}
+.card-stripe { width: 5px; flex-shrink: 0; }
+.card-content { padding: 16px 18px; }
+.card-right { padding: 16px 18px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 8px; border-left: 1px solid #F0F0F8; min-width: 130px; }
+
+.card-row1 { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.card-emoji { font-size: 15px; line-height: 1; }
+.card-name { font-size: 14px; font-weight: 700; color: #1a1a2e; letter-spacing: -0.1px; }
+.card-desc { font-size: 12px; color: #6B7280; line-height: 1.5; margin-bottom: 0; }
+
+/* date tag */
+.date-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #F5F3FF;
+  color: #5B21B6;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.date-tag.teal  { background: #F0FDF9; color: #0F766E; }
+.date-tag.amber { background: #FFFBEB; color: #92400E; }
+.date-tag.green { background: #F0FDF4; color: #15803D; }
+.date-icon { font-size: 11px; }
+
+/* gain */
+.gain-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5B21B6;
+  background: #EDE9FE;
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+.gain-tag.teal { color: #0F766E; background: #CCFBF1; }
+.gain-tag.green { color: #15803D; background: #D1FAE5; }
+.gain-tag.gray { color: #6B7280; background: #F1F5F9; }
+
+/* progress */
+.prog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.prog-track {
+  flex: 1;
+  height: 4px;
+  background: #F0F0F6;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.prog-fill { height: 100%; border-radius: 2px; }
+.bg-purple { background: #7C6EF8; }
+.bg-teal   { background: #2DD4BF; }
+.bg-amber  { background: #F59E0B; }
+.bg-green  { background: #22C55E; }
+.prog-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: #9CA3AF; white-space: nowrap; }
+
+/* tasks inline */
+.tasks { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.task-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #E5E7EB;
+  color: #6B7280;
+}
+.task-chip.done { background: #F0FDF4; border-color: #BBF7D0; color: #15803D; }
+
+/* ── SECTION LABELS ── */
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9CA3AF;
+  margin-bottom: 14px;
+}
+
+/* ── DEPS NOTE ── */
+.deps { background: #F8F7FF; border-left: 3px solid #7C6EF8; border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 12px; color: #5B21B6; margin-top: 10px; }
+.deps.teal { background: #F0FFFD; border-color: #2DD4BF; color: #0F766E; }
+.deps.amber { background: #FFFDF0; border-color: #F59E0B; color: #92400E; }
+
+@media (max-width: 700px) {
+  .kpi-row { grid-template-columns: repeat(2,1fr); }
+  .months-row, .proj-row { grid-template-columns: 130px repeat(12,1fr); }
+  .proj-name { font-size: 11px; }
+  .card-main { grid-template-columns: 5px 1fr; }
+  .card-right { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-title">Roadmap <span>2026</span> — Pôle Optimisation</div>
+      <div class="header-sub">Automatisation · Analytics · Gouvernance data</div>
+    </div>
+    <div class="today-chip">📍 Aujourd'hui : Avril 2026</div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-n">9</div>
+      <div class="kpi-lbl">Projets au total</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-n teal">3</div>
+      <div class="kpi-lbl">En cours</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-n accent">70%</div>
+      <div class="kpi-lbl">Gain max (CATMAX)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-n green">2/5</div>
+      <div class="kpi-lbl">Optim. livrées</div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANNING GANTT -->
+<div class="section">
+  <div class="section-title">Planning annuel 2026 — cliquer sur un projet pour le détail</div>
+  <div class="timeline">
+
+    <!-- Quarter row -->
+    <div class="quarter-row">
+      <div></div>
+      <div class="q-cell">T1 Jan–Mar</div>
+      <div class="q-cell q2">T2 Avr–Jun ◀ maintenant</div>
+      <div class="q-cell">T3 Juil–Sep</div>
+      <div class="q-cell">T4 Oct–Déc</div>
+    </div>
+
+    <!-- Month labels -->
+    <div class="months-row">
+      <div></div>
+      <div class="month-cell">JAN</div>
+      <div class="month-cell">FÉV</div>
+      <div class="month-cell">MAR</div>
+      <div class="month-cell now">AVR</div>
+      <div class="month-cell">MAI</div>
+      <div class="month-cell">JUN</div>
+      <div class="month-cell">JUL</div>
+      <div class="month-cell">AOÛ</div>
+      <div class="month-cell">SEP</div>
+      <div class="month-cell">OCT</div>
+      <div class="month-cell">NOV</div>
+      <div class="month-cell">DÉC</div>
+    </div>
+
+    <!-- Optimisation continue (Jan → Déc) -->
+    <div class="proj-row" onclick="scrollTo('opt')">
+      <div class="proj-label">
+        <div class="proj-dot" style="background:#22C55E"></div>
+        <div class="proj-name">Optim. continue</div>
+      </div>
+      <div class="bar-cell"><div class="bar start c-green">RFA ✓</div></div>
+      <div class="bar-cell"><div class="bar mid c-green"></div></div>
+      <div class="bar-cell"><div class="bar mid c-green"></div></div>
+      <div class="bar-cell now-col"><div class="bar mid c-green"></div></div>
+      <div class="bar-cell"><div class="bar mid c-green"></div></div>
+      <div class="bar-cell"><div class="bar mid c-green"></div></div>
+      <div class="bar-cell"><div class="bar mid c-green"></div></div>
+      <div class="bar-cell"><div class="bar mid c-green"></div></div>
+      <div class="bar-cell"><div class="bar mid c-green"></div></div>
+      <div class="bar-cell"><div class="bar mid c-green"></div></div>
+      <div class="bar-cell"><div class="bar mid c-green"></div></div>
+      <div class="bar-cell"><div class="bar end c-green"></div></div>
+    </div>
+
+    <!-- Migration Databricks (Fév → Déc) -->
+    <div class="proj-row" onclick="scrollTo('db')">
+      <div class="proj-label">
+        <div class="proj-dot" style="background:#2DD4BF"></div>
+        <div class="proj-name">Migration Databricks</div>
+      </div>
+      <div class="bar-cell"></div>
+      <div class="bar-cell"><div class="bar start c-teal">En cours</div></div>
+      <div class="bar-cell"><div class="bar mid c-teal"></div></div>
+      <div class="bar-cell now-col"><div class="bar mid c-teal"></div></div>
+      <div class="bar-cell"><div class="bar mid c-teal"></div></div>
+      <div class="bar-cell"><div class="bar mid c-teal"></div></div>
+      <div class="bar-cell"><div class="bar mid c-teal"></div></div>
+      <div class="bar-cell"><div class="bar mid c-teal"></div></div>
+      <div class="bar-cell"><div class="bar mid c-teal"></div></div>
+      <div class="bar-cell"><div class="bar mid c-teal"></div></div>
+      <div class="bar-cell"><div class="bar mid c-teal"></div></div>
+      <div class="bar-cell"><div class="bar end c-teal"></div></div>
+    </div>
+
+    <!-- Python RC (Juillet) -->
+    <div class="proj-row" onclick="scrollTo('rc')">
+      <div class="proj-label">
+        <div class="proj-dot" style="background:#7C6EF8"></div>
+        <div class="proj-name">Python RC</div>
+      </div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell now-col"></div>
+      <div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell"><div class="bar solo c-violet">Juil ✓</div></div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell"></div><div class="bar-cell"></div>
+    </div>
+
+    <!-- Automation Virements RC (Juillet) -->
+    <div class="proj-row" onclick="scrollTo('vir')">
+      <div class="proj-label">
+        <div class="proj-dot" style="background:#7C6EF8"></div>
+        <div class="proj-name">Virements RC</div>
+      </div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell now-col"></div>
+      <div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell"><div class="bar solo c-purple">Juil ✓</div></div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell"></div><div class="bar-cell"></div>
+    </div>
+
+    <!-- Dashboards (Août–Sep) -->
+    <div class="proj-row" onclick="scrollTo('dash')">
+      <div class="proj-label">
+        <div class="proj-dot" style="background:#F59E0B"></div>
+        <div class="proj-name">Dashboards RFA & GNx</div>
+      </div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell now-col"></div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell"><div class="bar start c-amber">Été</div></div>
+      <div class="bar-cell"><div class="bar end c-amber"></div></div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+    </div>
+
+    <!-- CATMAX (Juil → Déc) -->
+    <div class="proj-row" onclick="scrollTo('catmax')">
+      <div class="proj-label">
+        <div class="proj-dot" style="background:#5B21B6"></div>
+        <div class="proj-name">🚀 CATMAX</div>
+      </div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell now-col"></div>
+      <div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell"><div class="bar start c-violet">S2 2026</div></div>
+      <div class="bar-cell"><div class="bar mid c-violet"></div></div>
+      <div class="bar-cell"><div class="bar mid c-violet"></div></div>
+      <div class="bar-cell"><div class="bar mid c-violet"></div></div>
+      <div class="bar-cell"><div class="bar mid c-violet"></div></div>
+      <div class="bar-cell"><div class="bar end c-violet"></div></div>
+    </div>
+
+    <!-- Historisation (Sep–Nov) -->
+    <div class="proj-row" onclick="scrollTo('histo')">
+      <div class="proj-label">
+        <div class="proj-dot" style="background:#7C6EF8"></div>
+        <div class="proj-name">Historisation listings</div>
+      </div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell now-col"></div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell"><div class="bar start c-purple">Rentrée</div></div>
+      <div class="bar-cell"><div class="bar mid c-purple"></div></div>
+      <div class="bar-cell"><div class="bar end c-purple"></div></div>
+      <div class="bar-cell"></div>
+    </div>
+
+    <!-- Scoring (Sep–Nov) -->
+    <div class="proj-row" onclick="scrollTo('scoring')">
+      <div class="proj-label">
+        <div class="proj-dot" style="background:#2DD4BF"></div>
+        <div class="proj-name">Scoring Groupement</div>
+      </div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell now-col"></div>
+      <div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div><div class="bar-cell"></div>
+      <div class="bar-cell"><div class="bar start c-teal">Rentrée</div></div>
+      <div class="bar-cell"><div class="bar mid c-teal"></div></div>
+      <div class="bar-cell"><div class="bar end c-teal"></div></div>
+      <div class="bar-cell"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROJETS DÉTAILLÉS -->
+<div class="section">
+  <div class="section-label">Détail de chaque projet</div>
+  <div class="cards">
+
+    <!-- CATMAX -->
+    <div class="card" id="catmax">
+      <div class="card-main">
+        <div class="card-stripe" style="background:#5B21B6"></div>
+        <div class="card-content">
+          <div class="card-row1">
+            <span class="card-emoji">🚀</span>
+            <span class="card-name">CATMAX — Projet phare</span>
+          </div>
+          <div class="card-desc">Outil central automatisant l'ensemble des traitements manuels multi-équipes : RFA, RC, Fichier Pharmacie, Welcome Pack, Shortlist et virements. Réduit le cycle RC de 15 jours à 1 jour.</div>
+          <div class="deps">Prérequis : livraison Python RC en Juillet 2026.</div>
+        </div>
+        <div class="card-right">
+          <div class="date-tag">📅 S2 2026 (Juil–Déc)</div>
+          <div class="gain-tag">70% gain</div>
+          <div class="prog" style="width:100%">
+            <div class="prog-track"><div class="prog-fill bg-purple" style="width:10%"></div></div>
+            <div class="prog-pct">10%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Databricks -->
+    <div class="card" id="db">
+      <div class="card-main">
+        <div class="card-stripe" style="background:#2DD4BF"></div>
+        <div class="card-content">
+          <div class="card-row1">
+            <span class="card-emoji">⚙️</span>
+            <span class="card-name">Migration Databricks</span>
+          </div>
+          <div class="card-desc">Connexion directe au datawarehouse — supprime les extractions manuelles. Fondation de tous les projets analytics à venir (Dashboards, Scoring…).</div>
+          <div class="deps teal">Projet structurant : alimente Dashboards RFA & GNx.</div>
+        </div>
+        <div class="card-right">
+          <div class="date-tag teal">📅 Fév → Déc 2026</div>
+          <div class="gain-tag teal">40% gain</div>
+          <div class="prog">
+            <div class="prog-track"><div class="prog-fill bg-teal" style="width:25%"></div></div>
+            <div class="prog-pct">25%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Python RC -->
+    <div class="card" id="rc">
+      <div class="card-main">
+        <div class="card-stripe" style="background:#7C6EF8"></div>
+        <div class="card-content">
+          <div class="card-row1">
+            <span class="card-emoji">🐍</span>
+            <span class="card-name">Python Remise Commerciale</span>
+          </div>
+          <div class="card-desc">Étape intermédiaire avant CATMAX. Automatise les calculs de remises commerciales. Durée de développement : 15 jours. Les scripts seront réutilisés dans CATMAX.</div>
+          <div class="deps">Alimente directement CATMAX en S2 2026.</div>
+        </div>
+        <div class="card-right">
+          <div class="date-tag">📅 Juillet 2026</div>
+          <div class="gain-tag">50% gain</div>
+          <div class="prog">
+            <div class="prog-track"><div class="prog-fill bg-purple" style="width:5%"></div></div>
+            <div class="prog-pct">5%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Virements RC -->
+    <div class="card" id="vir">
+      <div class="card-main">
+        <div class="card-stripe" style="background:#7C6EF8"></div>
+        <div class="card-content">
+          <div class="card-row1">
+            <span class="card-emoji">💸</span>
+            <span class="card-name">Automation Virements RC</span>
+          </div>
+          <div class="card-desc">Automatisation et fiabilisation des demandes de virement liées aux remises commerciales. Réduit les risques d'erreur sur les flux financiers.</div>
+          <div class="deps">Livré en même temps que Python RC — forment un bloc cohérent.</div>
+        </div>
+        <div class="card-right">
+          <div class="date-tag">📅 Juillet 2026</div>
+          <div class="gain-tag gray">Fiabilisation</div>
+          <div class="prog">
+            <div class="prog-track"><div class="prog-fill bg-purple" style="width:8%"></div></div>
+            <div class="prog-pct">8%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboards -->
+    <div class="card" id="dash">
+      <div class="card-main">
+        <div class="card-stripe" style="background:#F59E0B"></div>
+        <div class="card-content">
+          <div class="card-row1">
+            <span class="card-emoji">📊</span>
+            <span class="card-name">Dashboards RFA & GNx</span>
+          </div>
+          <div class="card-desc"><strong>Dashboard RFA :</strong> vue waterfall des remises, écarts par groupement.<br><strong>Dashboard GNx :</strong> CA Génériques, parts de marché, évolution Y vs Y-1 par groupement.</div>
+          <div class="deps amber">Nécessite la migration Databricks pour l'alimentation en données.</div>
+        </div>
+        <div class="card-right">
+          <div class="date-tag amber">📅 Été 2026 (Aoû–Sep)</div>
+          <div class="gain-tag gray">2 dashboards</div>
+          <div class="prog">
+            <div class="prog-track"><div class="prog-fill bg-amber" style="width:15%"></div></div>
+            <div class="prog-pct">15%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Historisation -->
+    <div class="card" id="histo">
+      <div class="card-main">
+        <div class="card-stripe" style="background:#7C6EF8"></div>
+        <div class="card-content">
+          <div class="card-row1">
+            <span class="card-emoji">📁</span>
+            <span class="card-name">Historisation listings adhérents</span>
+          </div>
+          <div class="card-desc">Historisation automatisée et structurée des listings d'adhérents par groupement. Indispensable pour des analyses comparatives fiables dans le temps.</div>
+          <div class="deps">Prérequis du Scoring Groupement — livraisons synchronisées.</div>
+        </div>
+        <div class="card-right">
+          <div class="date-tag">📅 Rentrée 2026 (Sep–Nov)</div>
+          <div class="gain-tag gray">Data gov.</div>
+          <div class="prog">
+            <div class="prog-track"><div class="prog-fill bg-purple" style="width:5%"></div></div>
+            <div class="prog-pct">5%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scoring -->
+    <div class="card" id="scoring">
+      <div class="card-main">
+        <div class="card-stripe" style="background:#2DD4BF"></div>
+        <div class="card-content">
+          <div class="card-row1">
+            <span class="card-emoji">🎯</span>
+            <span class="card-name">Scoring Groupement</span>
+          </div>
+          <div class="card-desc">Modèle de qualification multi-critères des groupements : CA NET, parts de marché GNx, taux RFA, adhésion, potentiel, évolution Y-1.</div>
+          <div class="deps teal">Prérequis : Historisation listings — livraisons synchronisées (Rentrée 2026).</div>
+        </div>
+        <div class="card-right">
+          <div class="date-tag teal">📅 Rentrée 2026 (Sep–Nov)</div>
+          <div class="gain-tag teal">Analytics</div>
+          <div class="prog">
+            <div class="prog-track"><div class="prog-fill bg-teal" style="width:5%"></div></div>
+            <div class="prog-pct">5%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optimisation continue -->
+    <div class="card" id="opt">
+      <div class="card-main">
+        <div class="card-stripe" style="background:#22C55E"></div>
+        <div class="card-content">
+          <div class="card-row1">
+            <span class="card-emoji">🔄</span>
+            <span class="card-name">Optimisation continue</span>
+          </div>
+          <div class="card-desc">Améliorations itératives sur les outils existants tout au long de l'année.</div>
+          <div class="tasks">
+            <span class="task-chip done">✓ Automatisation RFA</span>
+            <span class="task-chip done">✓ Fichier Pharmacie + Ranking</span>
+            <span class="task-chip">PAS — New Version</span>
+            <span class="task-chip">Welcome Pack</span>
+            <span class="task-chip">Ticketing</span>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="date-tag green">📅 Toute l'année 2026</div>
+          <div class="gain-tag green">Qualité</div>
+          <div class="prog">
+            <div class="prog-track"><div class="prog-fill bg-green" style="width:40%"></div></div>
+            <div class="prog-pct">40% — 2/5</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<script>
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>
